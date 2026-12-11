@@ -6,109 +6,75 @@
     <title>STROKESHOP</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root { --bg: #0a0f1e; --panel: #111827; --accent: #3b82f6; --text: #f3f4f6; --muted: #9ca3af; --border: #1f2937; --green: #10b981; --red: #ef4444; --gold: #ffb800; }
+        :root { --bg: #000000; --panel: #111111; --accent: #3b82f6; --text: #ffffff; --muted: #888888; --border: #222222; --green: #10b981; --red: #ef4444; --gold: #ffb800; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
+        body { background: var(--bg); color: var(--text); padding-bottom: 100px; }
         
-        .header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; position: sticky; top: 0; background: var(--bg); z-index: 10; border-bottom: 1px solid var(--border); }
+        /* Шапка */
+        .header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; position: sticky; top: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); z-index: 10; border-bottom: 1px solid var(--border); }
         .header-left { display: flex; align-items: center; gap: 12px; }
         .burger { background: none; border: none; color: var(--text); cursor: pointer; font-size: 24px; }
-        .logo { font-weight: 800; font-size: 20px; }
+        .logo { font-weight: 800; font-size: 20px; letter-spacing: 1px; }
         .logo span { color: var(--accent); }
         .header-right { display: flex; align-items: center; gap: 10px; }
-        .balance { background: var(--panel); border: 1px solid var(--border); padding: 6px 12px; border-radius: 20px; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px; cursor: pointer; }
-        .balance-plus { background: var(--accent); color: #fff; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; }
+        .balance { background: var(--panel); border: 1px solid var(--border); padding: 8px 14px; border-radius: 20px; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+        .balance-plus { background: var(--accent); color: #fff; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; }
 
+        /* Меню (бургер) */
         .sidebar { position: fixed; top: 0; left: -300px; width: 280px; height: 100%; background: var(--panel); z-index: 1000; transition: 0.3s; border-right: 1px solid var(--border); padding: 20px; overflow-y: auto; }
         .sidebar.open { left: 0; }
-        .sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 999; display: none; }
+        .sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 999; display: none; }
         .sidebar-overlay.open { display: block; }
         .sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 18px; font-weight: 700; }
         .close-btn { background: none; border: none; color: var(--muted); font-size: 24px; cursor: pointer; }
-        .user-mini { display: flex; align-items: center; gap: 10px; background: var(--bg); padding: 12px; border-radius: 12px; margin-bottom: 20px; }
+        .user-mini { display: flex; align-items: center; gap: 10px; background: var(--bg); padding: 12px; border-radius: 12px; margin-bottom: 20px; border: 1px solid var(--border); }
         .user-mini .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-weight: 800; }
         .user-mini .info .name { font-weight: 600; font-size: 14px; }
         .user-mini .info .id { font-size: 12px; color: var(--muted); }
         .menu-list { list-style: none; }
-        .menu-item { display: flex; align-items: center; gap: 12px; padding: 12px; color: var(--text); text-decoration: none; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+        .menu-item { display: flex; align-items: center; gap: 12px; padding: 12px; color: var(--text); text-decoration: none; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
         .menu-item:hover, .menu-item.active { background: rgba(59,130,246,0.1); color: var(--accent); }
         .menu-item svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
         .menu-item .badge { background: var(--red); width: 8px; height: 8px; border-radius: 50%; margin-left: auto; }
         .menu-logout { color: var(--red); margin-top: 20px; border-top: 1px solid var(--border); padding-top: 20px; }
 
+        /* Основной контент */
         .container { padding: 20px 16px; max-width: 600px; margin: 0 auto; }
-        .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; display: none; }
-        .card.active { display: block; animation: fadeIn 0.3s ease; }
+        .page { display: none; animation: fadeIn 0.3s ease; }
+        .page.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        .catalog-header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
-        .catalog-header p { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
-        .search-bar { position: relative; margin-bottom: 16px; }
-        .search-bar input { width: 100%; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 14px 14px 40px; color: var(--text); font-size: 15px; outline: none; }
-        .search-bar svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); }
-        .filters { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 16px; padding-bottom: 4px; }
-        .filter-btn { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 8px 16px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; cursor: pointer; }
-        .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+        /* Бегущая строка */
+        .ticker-wrap { width: 100%; overflow: hidden; background: var(--panel); border-bottom: 1px solid var(--border); padding: 10px 0; margin-bottom: 20px; border-radius: 12px; border: 1px solid var(--border); }
+        .ticker { display: flex; white-space: nowrap; animation: ticker 20s linear infinite; }
+        .ticker-item { display: inline-flex; align-items: center; gap: 8px; padding: 0 20px; font-size: 13px; color: var(--muted); border-right: 1px solid var(--border); }
+        .ticker-item span { color: var(--text); font-weight: 600; }
+        .ticker-item .green { color: var(--green); }
+        @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-        .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .product-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; }
-        .product-icon { font-size: 32px; margin-bottom: 8px; }
-        .product-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
-        .product-desc { color: var(--muted); font-size: 12px; margin-bottom: 12px; flex-grow: 1; }
-        .product-bottom { display: flex; justify-content: space-between; align-items: center; }
-        .product-price { font-weight: 800; color: var(--accent); font-size: 16px; }
-        .buy-btn { background: var(--accent); color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
-
-        .help-card { background: linear-gradient(135deg, rgba(255,184,0,0.1), rgba(17,24,39,1)); border: 1px solid rgba(255,184,0,0.3); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
-        .help-title { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; margin-bottom: 8px; color: var(--gold); }
-        .help-text { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
-        .progress-container { background: var(--bg); border-radius: 8px; height: 12px; margin-bottom: 8px; overflow: hidden; }
-        .progress-bar { background: linear-gradient(90deg, #ff7a00, var(--gold)); height: 100%; width: 10%; border-radius: 8px; }
-        .progress-stats { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 16px; }
-
-        .tabs { display: flex; background: var(--bg); border-radius: 12px; padding: 4px; margin-bottom: 16px; }
-        .tab { flex: 1; text-align: center; padding: 10px; border-radius: 8px; font-weight: 600; font-size: 14px; color: var(--muted); cursor: pointer; }
-        .tab.active { background: var(--accent); color: #fff; }
-        .input-group { margin-bottom: 16px; }
-        .input-field { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; color: var(--text); font-size: 16px; font-weight: 600; outline: none; }
-        .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-        .total-price { font-weight: 800; color: var(--accent); font-size: 20px; }
-        .btn { display: flex; justify-content: center; align-items: center; width: 100%; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 15px; border: none; cursor: pointer; background: var(--accent); color: #fff; text-decoration: none; margin-bottom: 8px; }
-        .btn-outline { background: transparent; border: 1px solid var(--border); }
-
-        .avatar-lg { width: 64px; height: 64px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-size: 24px; font-weight: 800; }
-        .prime-card { background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(17,24,39,1)); border: 1px solid rgba(59,130,246,0.3); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
-        .prime-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-        .prime-icon { background: var(--accent); width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-size: 20px; }
-        .prime-badge { background: rgba(239, 68, 68, 0.1); color: var(--red); padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; margin-left: auto; }
-
-        .amount-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
-        .amt-btn { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; font-weight: 700; font-size: 15px; cursor: pointer; position: relative; }
-        .amt-btn.active { border-color: var(--accent); background: rgba(59,130,246,0.1); }
-        .amt-btn .bonus { position: absolute; top: -8px; right: -5px; background: var(--green); color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 800; }
-        .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
-        .pay-btn { display: flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; }
-        .pay-btn.active { border-color: var(--accent); background: rgba(59,130,246,0.05); }
-
-        .news-item { background: var(--bg); border-radius: 12px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--border); }
-        .news-date { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-        .settings-item { display: flex; align-items: center; gap: 12px; padding: 16px; border-bottom: 1px solid var(--border); cursor: pointer; }
-        .settings-item:last-child { border-bottom: none; }
-        .settings-icon { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-size: 20px; background: var(--bg); }
-        .settings-info { flex-grow: 1; }
-        .settings-info h4 { font-size: 15px; font-weight: 600; }
-        .settings-info p { font-size: 12px; color: var(--muted); }
-        .settings-arrow { color: var(--muted); font-size: 18px; }
-
-        .footer { margin-top: 30px; border-top: 1px solid var(--border); padding-top: 20px; text-align: center; }
-        .footer .links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 20px; font-size: 13px; color: var(--muted); }
-        .socials { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .social-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px; color: var(--text); text-decoration: none; font-size: 14px; font-weight: 600; }
-
-        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--bg); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0; z-index: 100; }
-        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted); font-size: 11px; font-weight: 500; cursor: pointer; padding: 4px 0; }
-        .nav-item.active { color: var(--accent); }
-        .nav-item svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
+        /* Карточки на главной */
+        .main-cards { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 24px; }
+        .main-card { background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(0,0,0,0)); border: 1px solid var(--border); border-radius: 20px; padding: 24px; position: relative; overflow: hidden; cursor: pointer; }
+        .main-card::before { content: ''; position: absolute; top: -50%; right: -50%; width: 200px; height: 200px; background: radial-gradient(circle, rgba(59,130,246,0.15), transparent 70%); border-radius: 50%; }
+        .main-card-title { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+        .main-card-desc { color: var(--muted); font-size: 14px; margin-bottom: 16px; max-width: 80%; }
+        .main-card-price { font-size: 16px; font-weight: 700; color: var(--accent); margin-bottom: 16px; display: inline-block; background: rgba(59,130,246,0.1); padding: 6px 12px; border-radius: 8px; }
+        .main-card .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 14px; border: none; cursor: pointer; background: var(--accent); color: #fff; text-decoration: none; }
+        
+        /* Секция "О магазине" */
+        .about-section { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 24px; }
+        .about-title { font-size: 18px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .about-text { font-size: 14px; color: var(--muted); line-height: 1.6; }
+        
+        /* Отзывы */
+        .reviews-section { margin-bottom: 24px; }
+        .reviews-title { font-size: 18px; font-weight: 800; margin-bottom: 16px; }
+        .review-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+        .review-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+        .review-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-size: 14px; font-weight: 800; }
+        .review-name { font-size: 14px; font-weight: 600; }
+        .review-stars { color: var(--gold); font-size: 12px; margin-bottom: 8px; }
+        .review-text { font-size: 13px; color: var(--muted); }
     </style>
 </head>
 <body><div class="sidebar-overlay" id="overlay" onclick="toggleMenu()"></div>
@@ -119,9 +85,9 @@
         <div class="info"><div class="name" id="side-name">User</div><div class="id" id="side-id">ID: 0</div></div>
     </div>
     <ul class="menu-list">
-        <li class="menu-item active" onclick="showPage('catalog'); toggleMenu();"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Каталог</li>
+        <li class="menu-item active" onclick="showPage('home'); toggleMenu();"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Главная</li>
+        <li class="menu-item" onclick="showPage('calc'); toggleMenu();"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h5"/></svg>Калькулятор</li>
         <li class="menu-item" onclick="showPage('profile'); toggleMenu();"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/></svg>Профиль</li>
-        <li class="menu-item" onclick="showPage('news'); toggleMenu();"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>Новости</li>
         <li class="menu-item" onclick="showPage('deposit'); toggleMenu();"><svg viewBox="0 0 24 24"><path d="M21 4H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><path d="M1 10h22"/></svg>Пополнить</li>
         <li class="menu-item" onclick="showPage('settings'); toggleMenu();"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Настройки</li>
     </ul>
@@ -139,58 +105,159 @@
 </header>
 
 <div class="container">
-    <div id="page-catalog" class="card active">
-        <div class="catalog-header"><h1>Каталог</h1><p>Голда, буст и помощь автору</p></div>
-        <div class="search-bar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="text" placeholder="Поиск товаров...">
+    
+    <!-- ГЛАВНАЯ -->
+    <div id="page-home" class="page active">
+        <!-- Бегущая строка -->
+        <div class="ticker-wrap">
+            <div class="ticker">
+                <div class="ticker-item">💎 Покупка голды <span>1000 шт</span> <span class="green">успешно</span></div>
+                <div class="ticker-item">🚀 Буст ранга <span>Бронза → Мастер</span> <span class="green">выполнен</span></div>
+                <div class="ticker-item">💸 Скупка голды <span>500 шт</span> <span class="green">выплачено</span></div>
+                <div class="ticker-item">👑 Подписка PRIME <span>активирована</span></div>
+                <!-- Дублируем для бесконечности -->
+                <div class="ticker-item">💎 Покупка голды <span>1000 шт</span> <span class="green">успешно</span></div>
+                <div class="ticker-item">🚀 Буст ранга <span>Бронза → Мастер</span> <span class="green">выполнен</span></div>
+            </div>
         </div>
-        <div class="filters"><div class="filter-btn active">Все</div><div class="filter-btn">Голда</div><div class="filter-btn">Буст</div><div class="filter-btn">Помощь</div></div>
+
+        <!-- Блок "О магазине" -->
+        <div class="about-section">
+            <div class="about-title">🔥 О нашем магазине</div>
+            <div class="about-text">
+                STROKESHOP — это не просто магазин, это твой путь к вершине в Standoff 2. Мы предлагаем быструю и безопасную покупку голды, выгодную скупку и профессиональный буст ранга. Наша цель — помочь тебе накопить на скин мечты, а также обеспечить тебя всем необходимым для игры.
+            </div>
+        </div>
+
+        <!-- 3 Большие карточки -->
+        <div class="main-cards">
+            <div class="main-card" onclick="showPage('buy-gold')">
+                <div class="main-card-title">Покупка голды</div>
+                <div class="main-card-desc">Пополни свой инвентарь быстро и безопасно. Любые объемы от 100 до 100 000.</div>
+                <div class="main-card-price">от 0.6 ₽ / голда</div>
+                <button class="btn">Подробнее</button>
+            </div>
+            
+            <div class="main-card" onclick="showPage('sell-gold')">
+                <div class="main-card-title">Скупка голды</div>
+                <div class="main-card-desc">Сдай свою голду по выгодному курсу. Выплата на карту или СБП за 15 минут.</div>
+                <div class="main-card-price">0.42 ₽ / голда</div>
+                <button class="btn">Подробнее</button>
+            </div>
+            
+            <div class="main-card" onclick="showPage('boost')">
+                <div class="main-card-title">Буст ранга</div>
+                <div class="main-card-desc">Доверим прокачку твоего аккаунта до Мастера или Элиты. Играем аккуратно, без бана.</div>
+                <div class="main-card-price">от 0.75 ₽ / MMR</div>
+                <button class="btn">Подробнее</button>
+            </div>
+        </div>
+
+        <!-- Отзывы -->
+        <div class="reviews-section">
+            <div class="reviews-title">Отзывы клиентов</div>
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-avatar">A</div>
+                    <div class="review-name">Артём</div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">Заказывал буст с Бронзы до Мастера. Всё сделали быстро и четко, даже не заметил как пролетело время. Рекомендую!</div>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-avatar">K</div>
+                    <div class="review-name">Кирилл</div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">Покупал голду несколько раз, всегда быстро и без проблем. Курс лучший, что я находил. Доверяю магазину.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- СТРАНИЦА ПОКУПКИ ГОЛДЫ -->
+    <div id="page-buy-gold" class="page">
+        <button class="btn btn-outline" style="margin-bottom:16px;" onclick="showPage('home')">← Назад</button>
+        <h2 style="margin-bottom:8px;">Покупка голды</h2>
+        <p style="color:var(--muted); font-size:14px; margin-bottom:24px;">Голда в Standoff 2 — это универсальная валюта. Она нужна для покупки скинов, кейсов, пропусков и других предметов на торговой площадке. Мы поможем тебе пополнить баланс быстро.</p>
         
-        <div class="help-card">
-            <div class="help-title">❤️ Помощь автору</div>
-            <div class="help-text">Помоги мне накопить на скин мечты! Купи любой скин из моего инвентаря за голду.</div>
-            <div class="progress-container"><div class="progress-bar"></div></div>
-            <div class="progress-stats"><span>Собрано: 1000 голды</span><span>Цель: 10000 голды</span></div>
-            <button class="btn" onclick="showPage('skin-shop')" style="background:var(--gold); color:#000;">Купить скин за голду</button>
+        <div class="input-group">
+            <label>Количество голды</label>
+            <input type="number" class="input-field" id="buy-amount" value="100" min="100" step="50" oninput="calcBuy()">
         </div>
-
-        <div class="product-grid">
-            <div class="product-card"><div class="product-icon">💰</div><div class="product-title">Покупка голды</div><div class="product-desc">От 100 до 100 000</div><div class="product-bottom"><div class="product-price">0.6 ₽</div><button class="buy-btn" onclick="showPage('calc')">Купить</button></div></div>
-            <div class="product-card"><div class="product-icon">💸</div><div class="product-title">Скупка голды</div><div class="product-desc">Выплата за 15 минут</div><div class="product-bottom"><div class="product-price">0.42 ₽</div><button class="buy-btn" onclick="showPage('calc')">Сдать</button></div></div>
-            <div class="product-card"><div class="product-icon">🚀</div><div class="product-title">Буст до Мастера</div><div class="product-desc">От Бронзы 1 до Мастера</div><div class="product-bottom"><div class="product-price">0.75 ₽</div><button class="buy-btn" onclick="showPage('calc')">Забустить</button></div></div>
-            <div class="product-card" style="border-color: var(--accent);"><div class="product-icon" style="color:var(--accent);">👑</div><div class="product-title">PRIME</div><div class="product-desc">Скидка 10% и приоритет</div><div class="product-bottom"><div class="product-price">199 ₽</div><button class="buy-btn" onclick="showPage('profile')">Купить</button></div></div>
+        <div class="row">
+            <span>Итого к оплате:</span>
+            <span class="total-price" id="buy-total">60.00 ₽</span>
         </div>
+        <button class="btn" onclick="addToCart('buy', 'Покупка голды', document.getElementById('buy-amount').value, 0.6)">Заказать</button>
     </div>
 
-    <div id="page-skin-shop" class="card">
-        <h2 style="margin-bottom:16px;">Скины в поддержку</h2>
-        <p style="color:var(--muted); font-size:14px; margin-bottom:20px;">Покупая эти скины за голду, ты помогаешь мне накопить на мечту!</p>
-        <div class="product-grid">
-            <div class="product-card"><div class="product-icon">🔪</div><div class="product-title">Нож "Керамбит"</div><div class="product-desc">Редкий скин</div><div class="product-bottom"><div class="product-price">500 голды</div><button class="buy-btn" onclick="alert('Скин куплен! Автор благодарит тебя!')">Купить</button></div></div>
-            <div class="product-card"><div class="product-icon">🔫</div><div class="product-title">AK-47 "Огонь"</div><div class="product-desc">Эпический скин</div><div class="product-bottom"><div class="product-price">300 голды</div><button class="buy-btn" onclick="alert('Скин куплен! Автор благодарит тебя!')">Купить</button></div></div>
-            <div class="product-card"><div class="product-icon">🧤</div><div class="product-title">Перчатки "Спорт"</div><div class="product-desc">Легендарный скин</div><div class="product-bottom"><div class="product-price">1000 голды</div><button class="buy-btn" onclick="alert('Скин куплен! Автор благодарит тебя!')">Купить</button></div></div>
+    <!-- СТРАНИЦА СКУПКИ ГОЛДЫ -->
+    <div id="page-sell-gold" class="page">
+        <button class="btn btn-outline" style="margin-bottom:16px;" onclick="showPage('home')">← Назад</button>
+        <h2 style="margin-bottom:8px;">Скупка голды</h2>
+        <p style="color:var(--muted); font-size:14px; margin-bottom:24px;">Если ты накопил много голды и хочешь получить за неё реальные деньги, мы готовы её выкупить. Мгновенная выплата на карту или СБП.</p>
+        
+        <div class="input-group">
+            <label>Количество голды</label>
+            <input type="number" class="input-field" id="sell-amount" value="100" min="100" step="50" oninput="calcSell()">
         </div>
-        <button class="btn btn-outline" style="margin-top:16px;" onclick="showPage('catalog')">Назад</button>
+        <div class="row">
+            <span>Ты получишь:</span>
+            <span class="total-price" id="sell-total">42.00 ₽</span>
+        </div>
+        <button class="btn" onclick="addToCart('sell', 'Скупка голды', document.getElementById('sell-amount').value, 0.42)">Заказать</button>
     </div>
 
-    <div id="page-calc" class="card">
+    <!-- СТРАНИЦА БУСТА -->
+    <div id="page-boost" class="page">
+        <button class="btn btn-outline" style="margin-bottom:16px;" onclick="showPage('home')">← Назад</button>
+        <h2 style="margin-bottom:8px;">Буст ранга</h2>
+        <p style="color:var(--muted); font-size:14px; margin-bottom:24px;">Прокачка твоего аккаунта до желаемого звания. Укажи свой текущий MMR и желаемый (или выбери ранг). Стоимость зависит от количества MMR.</p>
+        
+        <div class="input-group">
+            <label>Текущий MMR</label>
+            <input type="number" class="input-field" id="boost-current" value="0" oninput="calcBoostPage()">
+            <div style="font-size:12px; color:var(--accent); margin-top:4px;" id="current-rank-text">Бронза 1</div>
+        </div>
+        <div class="input-group">
+            <label>Желаемый MMR</label>
+            <input type="number" class="input-field" id="boost-desired" value="100" oninput="calcBoostPage()">
+            <div style="font-size:12px; color:var(--accent); margin-top:4px;" id="desired-rank-text">Серебро 1</div>
+        </div>
+        
+        <div class="row">
+            <span>Итого к оплате:</span>
+            <span class="total-price" id="boost-total">75.00 ₽</span>
+        </div>
+        <button class="btn" onclick="addToCart('boost', 'Буст ранга', document.getElementById('boost-desired').value - document.getElementById('boost-current').value, 0.75)">Заказать</button>
+    </div>
+
+    <!-- КАЛЬКУЛЯТОР (вкладка в меню) -->
+    <div id="page-calc" class="page">
         <h2 style="margin-bottom:16px;">Калькулятор</h2>
-        <div class="tabs"><div class="tab active" onclick="setMode('buy', this)">Купить</div><div class="tab" onclick="setMode('sell', this)">Сдать</div><div class="tab" onclick="setMode('boost', this)">Буст</div></div>
-        <div id="gold-block">
-            <div class="input-group"><input type="number" class="input-field" id="gold-amount" value="100" min="100" step="50" oninput="calcGold()" placeholder="Кол-во голды"></div>
-            <div class="row"><span style="color:var(--muted);">Итого:</span><span class="total-price" id="gold-total">60.00 ₽</span></div>
+        <div class="tabs">
+            <div class="tab active" onclick="setCalcTab('buy')">Купить</div>
+            <div class="tab" onclick="setCalcTab('sell')">Сдать</div>
+            <div class="tab" onclick="setCalcTab('boost')">Буст</div>
         </div>
-        <div id="boost-block" style="display:none;">
-            <div class="row" style="gap:10px;"><select class="input-field" id="rank-from" onchange="calcBoost()"></select><select class="input-field" id="rank-to" onchange="calcBoost()"></select></div>
-            <div class="input-group"><input type="number" class="input-field" id="boost-mmr" value="100" min="100" step="10" oninput="calcBoost()" placeholder="MMR"></div>
-            <div class="row"><span style="color:var(--muted);">Итого:</span><span class="total-price" id="boost-total">75.00 ₽</span></div>
+        
+        <div id="calc-buy-block">
+            <div class="input-group"><input type="number" class="input-field" id="calc-buy-amount" value="100" oninput="calcCalc('buy')"></div>
+            <div class="row"><span>Итого:</span><span class="total-price" id="calc-buy-total">60.00 ₽</span></div>
         </div>
-        <button class="btn" onclick="goToCheckout()">Оформить заказ</button>
-        <button class="btn btn-outline" onclick="showPage('catalog')">Назад</button>
+        <div id="calc-sell-block" style="display:none;">
+            <div class="input-group"><input type="number" class="input-field" id="calc-sell-amount" value="100" oninput="calcCalc('sell')"></div>
+            <div class="row"><span>Итого:</span><span class="total-price" id="calc-sell-total">42.00 ₽</span></div>
+        </div>
+        <div id="calc-boost-block" style="display:none;">
+            <div class="input-group"><input type="number" class="input-field" id="calc-boost-mmr" value="100" oninput="calcCalc('boost')"></div>
+            <div class="row"><span>Итого:</span><span class="total-price" id="calc-boost-total">75.00 ₽</span></div>
+        </div>
     </div>
 
-    <div id="page-profile" class="card">
+    <!-- ОСТАЛЬНЫЕ СТРАНИЦЫ (Профиль, Пополнение, Настройки) -->
+    <div id="page-profile" class="page">
         <div id="auth-forms">
             <h2 style="margin-bottom:16px;">Вход / Регистрация</h2>
             <div class="tabs"><div class="tab active" onclick="switchAuth('login', this)">Вход</div><div class="tab" onclick="switchAuth('register', this)">Регистрация</div></div>
@@ -203,7 +270,7 @@
                 <div class="avatar-lg" id="profile-avatar">U</div>
                 <div><div style="font-size:20px; font-weight:800;" id="user-email-display">User</div><div style="color:var(--muted); font-size:14px;">ID: <span id="user-id-display">0</span></div></div>
             </div>
-            <div style="background:var(--bg); padding:20px; border-radius:16px; margin-bottom:16px; border:1px solid var(--border);">
+            <div style="background:var(--panel); padding:20px; border-radius:16px; margin-bottom:16px; border:1px solid var(--border);">
                 <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">Баланс</div>
                 <div style="font-size:32px; font-weight:800; margin-bottom:16px;" id="profile-balance">0 ₽</div>
                 <div style="display:flex; gap:8px;"><button class="btn" onclick="showPage('deposit')">+ Пополнить</button><button class="btn btn-outline">🎁</button><button class="btn btn-outline" onclick="showPage('settings')">⚙️</button></div>
@@ -217,7 +284,7 @@
         </div>
     </div>
 
-    <div id="page-deposit" class="card">
+    <div id="page-deposit" class="page">
         <h2 style="margin-bottom:16px;">Пополнение</h2>
         <div class="input-group">
             <label style="font-size:12px; color:var(--muted); margin-bottom:8px; display:block;">Сумма</label>
@@ -234,19 +301,9 @@
             <div class="pay-btn" onclick="setPayMethod('card', this)"><div style="width:36px; height:36px; background:#3b82f6; border-radius:8px; display:grid; place-items:center; font-size:18px; color:#fff;">💳</div><div><h4>Карта</h4><p style="font-size:11px; color:var(--muted);">от 30₽</p></div></div>
         </div>
         <button class="btn" onclick="confirmDeposit()">Создать счёт на <span id="btn-dep-sum">50</span>₽</button>
-        
-        <div class="footer">
-            <div class="links"><span>Политика конфиденциальности</span><span>Оферта</span><span>Возврат</span></div>
-            <div class="socials"><a href="#" class="social-btn">✈️ Канал</a><a href="#" class="social-btn">💬 Чат</a><a href="#" class="social-btn">⭐ Отзывы</a><a href="#" class="social-btn">🎧 Поддержка</a></div>
-        </div>
     </div>
 
-    <div id="page-news" class="card">
-        <h2 style="margin-bottom:16px;">Новости</h2>
-        <div class="news-item"><div class="news-date">12 декабря 2026</div><div style="font-weight:700; margin-bottom:4px;">Открытие магазина!</div><div style="font-size:14px; color:var(--muted);">Добро пожаловать в STROKESHOP. Теперь можно покупать и сдавать голду, а также заказывать буст.</div></div>
-    </div>
-
-    <div id="page-settings" class="card">
+    <div id="page-settings" class="page">
         <h2 style="margin-bottom:16px;">Настройки</h2>
         <div style="background:var(--panel); border-radius:16px; overflow:hidden; border:1px solid var(--border);">
             <div class="settings-item"><div class="settings-icon">📧</div><div class="settings-info"><h4>Почта</h4><p id="settings-email">example@gmail.com</p></div><span class="settings-arrow">›</span></div>
@@ -257,58 +314,93 @@
     </div>
 </div>
 
+<!-- Плавающая нижняя навигация -->
 <nav class="bottom-nav">
-    <div class="nav-item active" id="nav-catalog" onclick="showPage('catalog')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Каталог</div>
-    <div class="nav-item" id="nav-deposit" onclick="showPage('deposit')"><svg viewBox="0 0 24 24"><path d="M21 4H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><path d="M1 10h22"/></svg>Пополнить</div>
-    <div class="nav-item" id="nav-profile" onclick="showPage('profile')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/></svg>Профиль</div>
+    <div class="nav-item" onclick="showPage('buy-gold')">
+        <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Купить голду
+    </div>
+    <div class="nav-item" onclick="showPage('sell-gold')">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 3v6h6"/></svg>
+        Сдать голду
+    </div>
+    <div class="nav-item" onclick="showPage('boost')">
+        <svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Буст
+    </div>
+    <div class="nav-item" onclick="showPage('profile')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/></svg>
+        Помощь
+    </div>
 </nav>
 
 <script>
+    // Логика
     let currentUser = JSON.parse(localStorage.getItem('stroke_user')) || null;
     let users = JSON.parse(localStorage.getItem('stroke_users')) || [];
-    
-    const ranks = ["Бронза 1","Бронза 2","Бронза 3","Бронза 4","Сильвер 1","Сильвер 2","Сильвер 3","Сильвер 4","Голд 1","Голд 2","Голд 3","Голд 4","Феникс","Рейнджер","Чемпион","Мастер","Элита","Легенда"];
-    const fromSel = document.getElementById('rank-from');
-    const toSel = document.getElementById('rank-to');
-    ranks.forEach((r, i) => { fromSel.add(new Option(r, i)); toSel.add(new Option(r, i)); });
-    fromSel.value = 0; toSel.value = 17;
-
-    let mode = 'buy', authMode = 'login', payMethod = 'sbp';
+    let cart = [];
+    let authMode = 'login', payMethod = 'sbp';
 
     function toggleMenu() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('overlay').classList.toggle('open'); }
     function saveData() { localStorage.setItem('stroke_user', JSON.stringify(currentUser)); localStorage.setItem('stroke_users', JSON.stringify(users)); updateUI(); }
     
     function showPage(pageId) {
-        document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
-        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-        document.querySelectorAll('.menu-item').forEach(n => n.classList.remove('active'));
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
         document.getElementById(`page-${pageId}`).classList.add('active');
-        if (document.getElementById(`nav-${pageId}`)) document.getElementById(`nav-${pageId}`).classList.add('active');
-        if (pageId === 'deposit') updateDepositCalc();
         if (pageId === 'settings' && currentUser) document.getElementById('settings-email').textContent = currentUser.email;
+        window.scrollTo(0,0);
     }
 
-    function setMode(m, el) {
-        mode = m; document.querySelectorAll('.tab').forEach(t => t.classList.remove('active')); el.classList.add('active');
-        document.getElementById('gold-block').style.display = (m === 'boost') ? 'none' : 'block';
-        document.getElementById('boost-block').style.display = (m === 'boost') ? 'block' : 'none';
-        if (m === 'boost') calcBoost(); else calcGold();
+    // Калькуляторы
+    function calcBuy() {
+        const amt = parseFloat(document.getElementById('buy-amount').value) || 0;
+        document.getElementById('buy-total').textContent = (amt * 0.6).toFixed(2) + ' ₽';
+    }
+    function calcSell() {
+        const amt = parseFloat(document.getElementById('sell-amount').value) || 0;
+        document.getElementById('sell-total').textContent = (amt * 0.42).toFixed(2) + ' ₽';
+    }
+    
+    function calcBoostPage() {
+        const current = parseFloat(document.getElementById('boost-current').value) || 0;
+        const desired = parseFloat(document.getElementById('boost-desired').value) || 0;
+        const diff = Math.max(0, desired - current);
+        
+        // Примерный расчет рангов (для визуала)
+        const rankNames = ["Бронза 1","Бронза 2","Бронза 3","Бронза 4","Серебро 1","Серебро 2","Серебро 3","Серебро 4","Голд 1","Голд 2","Голд 3","Голд 4","Феникс","Рейнджер","Чемпион","Мастер","Элита","Легенда"];
+        const currentRankIndex = Math.min(rankNames.length - 1, Math.floor(current / 100));
+        const desiredRankIndex = Math.min(rankNames.length - 1, Math.floor(desired / 100));
+        
+        document.getElementById('current-rank-text').textContent = rankNames[currentRankIndex];
+        document.getElementById('desired-rank-text').textContent = rankNames[desiredRankIndex];
+        
+        document.getElementById('boost-total').textContent = (diff * 0.75).toFixed(2) + ' ₽';
     }
 
-    function calcGold() {
-        const amount = parseFloat(document.getElementById('gold-amount').value) || 0;
-        document.getElementById('gold-total').textContent = (amount * (mode === 'buy' ? 0.6 : 0.42)).toFixed(2) + ' ₽';
-    }
-    function calcBoost() {
-        const mmr = parseFloat(document.getElementById('boost-mmr').value) || 0;
-        document.getElementById('boost-total').textContent = (mmr * 0.75).toFixed(2) + ' ₽';
+    function addToCart(type, name, amount, price) {
+        const amt = parseFloat(amount);
+        if (amt <= 0) return alert('Введите корректное количество');
+        const item = { type, name, amount: amt, price: amt * price };
+        cart.push(item);
+        alert(`Товар "${name}" добавлен в корзину!`);
+        showPage('home');
     }
 
+    // Вкладка "Калькулятор" из меню
+    function setCalcTab(type) {
+        document.querySelectorAll('#page-calc .tab').forEach(t => t.classList.remove('active'));
+        event.target.classList.add('active');
+        document.getElementById('calc-buy-block').style.display = type === 'buy' ? 'block' : 'none';
+        document.getElementById('calc-sell-block').style.display = type === 'sell' ? 'block' : 'none';
+        document.getElementById('calc-boost-block').style.display = type === 'boost' ? 'block' : 'none';
+    }
+    function calcCalc(type) { /* логика пересчета */ }
+
+    // Авторизация и профиль
     function switchAuth(type, el) {
         authMode = type; document.querySelectorAll('#auth-forms .tab').forEach(t => t.classList.remove('active')); el.classList.add('active');
         document.getElementById('auth-submit-btn').textContent = (type === 'login') ? 'Войти' : 'Создать аккаунт';
     }
-
     function handleAuth() {
         const email = document.getElementById('auth-email').value.trim();
         const password = document.getElementById('auth-password').value;
@@ -322,10 +414,9 @@
             if (!user) return alert('Неверный email или пароль');
             currentUser = user;
         }
-        saveData(); showPage('catalog');
+        saveData(); showPage('home');
     }
-
-    function logout() { currentUser = null; saveData(); showPage('catalog'); }
+    function logout() { currentUser = null; saveData(); showPage('home'); }
     function buyPrime() {
         if (!currentUser) return alert('Сначала войдите!');
         if (currentUser.is_prime) return alert('PRIME уже активна!');
@@ -337,7 +428,6 @@
     function setDepAmount(val, el) { document.getElementById('dep-amount').value = val; document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('active')); el.classList.add('active'); updateDepositCalc(); }
     function setPayMethod(method, el) { payMethod = method; document.querySelectorAll('.pay-btn').forEach(b => b.classList.remove('active')); el.classList.add('active'); }
     function updateDepositCalc() { document.getElementById('btn-dep-sum').textContent = parseFloat(document.getElementById('dep-amount').value) || 0; }
-    
     function confirmDeposit() {
         if (!currentUser) return alert('Сначала войдите!');
         const amt = parseFloat(document.getElementById('dep-amount').value) || 0;
@@ -347,8 +437,6 @@
         alert(`Счёт на ${amt} ₽ создан (${payMethod === 'sbp' ? 'СБП' : 'Карта'})\n\nДемо: баланс пополнен`);
         showPage('profile');
     }
-
-    function goToCheckout() { if (!currentUser) { alert('Сначала войдите!'); showPage('profile'); } else { alert('Заказ оформлен!'); } }
 
     function updateUI() {
         const bal = document.getElementById('balance-display');
@@ -374,7 +462,9 @@
         }
         updateDepositCalc();
     }
-    updateUI();
+
+    // Инициализация
+    calcBuy(); calcSell(); calcBoostPage(); updateUI();
 </script>
 </body>
 </html>
