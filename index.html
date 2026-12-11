@@ -10,6 +10,10 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background: var(--bg); color: var(--text); padding-bottom: 100px; }
         
+        /* Прелоадер */
+        #preloader { position: fixed; inset: 0; background: #000; display: flex; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.5s ease; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
         /* Шапка */
         .header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; position: sticky; top: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); z-index: 10; border-bottom: 1px solid var(--border); }
         .header-left { display: flex; align-items: center; gap: 12px; }
@@ -45,8 +49,8 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
         /* Бегущая строка */
-        .ticker-wrap { width: 100%; overflow: hidden; background: var(--panel); border-bottom: 1px solid var(--border); padding: 10px 0; margin-bottom: 20px; border-radius: 12px; border: 1px solid var(--border); }
-        .ticker { display: flex; white-space: nowrap; animation: ticker 20s linear infinite; }
+        .ticker-wrap { width: 100%; overflow: hidden; background: var(--panel); border: 1px solid var(--border); padding: 10px 0; margin-bottom: 20px; border-radius: 12px; }
+        .ticker { display: flex; white-space: nowrap; animation: ticker 15s linear infinite; }
         .ticker-item { display: inline-flex; align-items: center; gap: 8px; padding: 0 20px; font-size: 13px; color: var(--muted); border-right: 1px solid var(--border); }
         .ticker-item span { color: var(--text); font-weight: 600; }
         .ticker-item .green { color: var(--green); }
@@ -75,9 +79,62 @@
         .review-name { font-size: 14px; font-weight: 600; }
         .review-stars { color: var(--gold); font-size: 12px; margin-bottom: 8px; }
         .review-text { font-size: 13px; color: var(--muted); }
+
+        /* Формы */
+        .tabs { display: flex; background: var(--bg); border-radius: 12px; padding: 4px; margin-bottom: 16px; border: 1px solid var(--border); }
+        .tab { flex: 1; text-align: center; padding: 10px; border-radius: 8px; font-weight: 600; font-size: 14px; color: var(--muted); cursor: pointer; }
+        .tab.active { background: var(--accent); color: #fff; }
+        .input-group { margin-bottom: 16px; }
+        .input-field { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; color: var(--text); font-size: 16px; font-weight: 600; outline: none; }
+        .input-field:focus { border-color: var(--accent); }
+        .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .total-price { font-weight: 800; color: var(--accent); font-size: 20px; }
+        .btn { display: flex; justify-content: center; align-items: center; width: 100%; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 15px; border: none; cursor: pointer; background: var(--accent); color: #fff; text-decoration: none; margin-bottom: 8px; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); }
+
+        .avatar-lg { width: 64px; height: 64px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-size: 24px; font-weight: 800; }
+        .prime-card { background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(17,24,39,1)); border: 1px solid rgba(59,130,246,0.3); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+        .prime-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+        .prime-icon { background: var(--accent); width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-size: 20px; }
+        .prime-badge { background: rgba(239, 68, 68, 0.1); color: var(--red); padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; margin-left: auto; }
+
+        .amount-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+        .amt-btn { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; font-weight: 700; font-size: 15px; cursor: pointer; position: relative; }
+        .amt-btn.active { border-color: var(--accent); background: rgba(59,130,246,0.1); }
+        .amt-btn .bonus { position: absolute; top: -8px; right: -5px; background: var(--green); color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 800; }
+        .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .pay-btn { display: flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; }
+        .pay-btn.active { border-color: var(--accent); background: rgba(59,130,246,0.05); }
+
+        .news-item { background: var(--bg); border-radius: 12px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--border); }
+        .news-date { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+        .settings-item { display: flex; align-items: center; gap: 12px; padding: 16px; border-bottom: 1px solid var(--border); cursor: pointer; }
+        .settings-item:last-child { border-bottom: none; }
+        .settings-icon { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-size: 20px; background: var(--bg); }
+        .settings-info { flex-grow: 1; }
+        .settings-info h4 { font-size: 15px; font-weight: 600; }
+        .settings-info p { font-size: 12px; color: var(--muted); }
+        .settings-arrow { color: var(--muted); font-size: 18px; }
+
+        .footer { margin-top: 30px; border-top: 1px solid var(--border); padding-top: 20px; text-align: center; }
+        .footer .links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 20px; font-size: 13px; color: var(--muted); }
+        .socials { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .social-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px; color: var(--text); text-decoration: none; font-size: 14px; font-weight: 600; }
+
+        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--bg); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0; z-index: 100; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted); font-size: 11px; font-weight: 500; cursor: pointer; padding: 4px 0; }
+        .nav-item.active { color: var(--accent); }
+        .nav-item svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
     </style>
 </head>
-<body><div class="sidebar-overlay" id="overlay" onclick="toggleMenu()"></div>
+<body>
+
+<!-- Прелоадер -->
+<div id="preloader">
+    <div style="width: 50px; height: 50px; border: 4px solid rgba(59, 130, 246, 0.2); border-top-color: #3b82f6; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+</div>
+
+<div class="sidebar-overlay" id="overlay" onclick="toggleMenu()"></div>
 <div class="sidebar" id="sidebar">
     <div class="sidebar-header"><span>Меню</span><button class="close-btn" onclick="toggleMenu()">✕</button></div>
     <div class="user-mini" id="sidebar-user" style="display:none;">
@@ -85,7 +142,7 @@
         <div class="info"><div class="name" id="side-name">User</div><div class="id" id="side-id">ID: 0</div></div>
     </div>
     <ul class="menu-list">
-        <li class="menu-item active" onclick="showPage('home'); toggleMenu();"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Главная</li>
+        <li class="menu-item" onclick="showPage('home'); toggleMenu();"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Главная</li>
         <li class="menu-item" onclick="showPage('calc'); toggleMenu();"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h5"/></svg>Калькулятор</li>
         <li class="menu-item" onclick="showPage('profile'); toggleMenu();"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/></svg>Профиль</li>
         <li class="menu-item" onclick="showPage('deposit'); toggleMenu();"><svg viewBox="0 0 24 24"><path d="M21 4H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><path d="M1 10h22"/></svg>Пополнить</li>
@@ -106,22 +163,16 @@
 
 <div class="container">
     
-    <!-- ГЛАВНАЯ -->
     <div id="page-home" class="page active">
-        <!-- Бегущая строка -->
         <div class="ticker-wrap">
             <div class="ticker">
                 <div class="ticker-item">💎 Покупка голды <span>1000 шт</span> <span class="green">успешно</span></div>
                 <div class="ticker-item">🚀 Буст ранга <span>Бронза → Мастер</span> <span class="green">выполнен</span></div>
                 <div class="ticker-item">💸 Скупка голды <span>500 шт</span> <span class="green">выплачено</span></div>
                 <div class="ticker-item">👑 Подписка PRIME <span>активирована</span></div>
-                <!-- Дублируем для бесконечности -->
-                <div class="ticker-item">💎 Покупка голды <span>1000 шт</span> <span class="green">успешно</span></div>
-                <div class="ticker-item">🚀 Буст ранга <span>Бронза → Мастер</span> <span class="green">выполнен</span></div>
             </div>
         </div>
 
-        <!-- Блок "О магазине" -->
         <div class="about-section">
             <div class="about-title">🔥 О нашем магазине</div>
             <div class="about-text">
@@ -129,7 +180,6 @@
             </div>
         </div>
 
-        <!-- 3 Большие карточки -->
         <div class="main-cards">
             <div class="main-card" onclick="showPage('buy-gold')">
                 <div class="main-card-title">Покупка голды</div>
@@ -153,7 +203,6 @@
             </div>
         </div>
 
-        <!-- Отзывы -->
         <div class="reviews-section">
             <div class="reviews-title">Отзывы клиентов</div>
             <div class="review-card">
@@ -175,7 +224,6 @@
         </div>
     </div>
 
-    <!-- СТРАНИЦА ПОКУПКИ ГОЛДЫ -->
     <div id="page-buy-gold" class="page">
         <button class="btn btn-outline" style="margin-bottom:16px;" onclick="showPage('home')">← Назад</button>
         <h2 style="margin-bottom:8px;">Покупка голды</h2>
@@ -192,7 +240,6 @@
         <button class="btn" onclick="addToCart('buy', 'Покупка голды', document.getElementById('buy-amount').value, 0.6)">Заказать</button>
     </div>
 
-    <!-- СТРАНИЦА СКУПКИ ГОЛДЫ -->
     <div id="page-sell-gold" class="page">
         <button class="btn btn-outline" style="margin-bottom:16px;" onclick="showPage('home')">← Назад</button>
         <h2 style="margin-bottom:8px;">Скупка голды</h2>
@@ -209,7 +256,6 @@
         <button class="btn" onclick="addToCart('sell', 'Скупка голды', document.getElementById('sell-amount').value, 0.42)">Заказать</button>
     </div>
 
-    <!-- СТРАНИЦА БУСТА -->
     <div id="page-boost" class="page">
         <button class="btn btn-outline" style="margin-bottom:16px;" onclick="showPage('home')">← Назад</button>
         <h2 style="margin-bottom:8px;">Буст ранга</h2>
@@ -233,7 +279,6 @@
         <button class="btn" onclick="addToCart('boost', 'Буст ранга', document.getElementById('boost-desired').value - document.getElementById('boost-current').value, 0.75)">Заказать</button>
     </div>
 
-    <!-- КАЛЬКУЛЯТОР (вкладка в меню) -->
     <div id="page-calc" class="page">
         <h2 style="margin-bottom:16px;">Калькулятор</h2>
         <div class="tabs">
@@ -256,7 +301,6 @@
         </div>
     </div>
 
-    <!-- ОСТАЛЬНЫЕ СТРАНИЦЫ (Профиль, Пополнение, Настройки) -->
     <div id="page-profile" class="page">
         <div id="auth-forms">
             <h2 style="margin-bottom:16px;">Вход / Регистрация</h2>
@@ -314,28 +358,24 @@
     </div>
 </div>
 
-<!-- Плавающая нижняя навигация -->
 <nav class="bottom-nav">
-    <div class="nav-item" onclick="showPage('buy-gold')">
-        <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-        Купить голду
-    </div>
-    <div class="nav-item" onclick="showPage('sell-gold')">
-        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 3v6h6"/></svg>
-        Сдать голду
-    </div>
-    <div class="nav-item" onclick="showPage('boost')">
-        <svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        Буст
-    </div>
-    <div class="nav-item" onclick="showPage('profile')">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/></svg>
-        Помощь
-    </div>
+    <div class="nav-item" id="nav-home" onclick="showPage('home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Главная</div>
+    <div class="nav-item" id="nav-calc" onclick="showPage('calc')"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h5"/></svg>Калькулятор</div>
+    <div class="nav-item" id="nav-profile" onclick="showPage('profile')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/></svg>Профиль</div>
 </nav>
 
 <script>
-    // Логика
+    // Скрываем прелоадер через 1.5 секунды
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            const loader = document.getElementById('preloader');
+            if (loader) {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 500);
+            }
+        }, 1500);
+    });
+
     let currentUser = JSON.parse(localStorage.getItem('stroke_user')) || null;
     let users = JSON.parse(localStorage.getItem('stroke_users')) || [];
     let cart = [];
@@ -347,11 +387,12 @@
     function showPage(pageId) {
         document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
         document.getElementById(`page-${pageId}`).classList.add('active');
-        if (pageId === 'settings' && currentUser) document.getElementById('settings-email').textContent = currentUser.email;
+        if (pageId === 'settings' && currentUser) {
+            document.getElementById('settings-email').textContent = currentUser.email;
+        }
         window.scrollTo(0,0);
     }
 
-    // Калькуляторы
     function calcBuy() {
         const amt = parseFloat(document.getElementById('buy-amount').value) || 0;
         document.getElementById('buy-total').textContent = (amt * 0.6).toFixed(2) + ' ₽';
@@ -366,7 +407,6 @@
         const desired = parseFloat(document.getElementById('boost-desired').value) || 0;
         const diff = Math.max(0, desired - current);
         
-        // Примерный расчет рангов (для визуала)
         const rankNames = ["Бронза 1","Бронза 2","Бронза 3","Бронза 4","Серебро 1","Серебро 2","Серебро 3","Серебро 4","Голд 1","Голд 2","Голд 3","Голд 4","Феникс","Рейнджер","Чемпион","Мастер","Элита","Легенда"];
         const currentRankIndex = Math.min(rankNames.length - 1, Math.floor(current / 100));
         const desiredRankIndex = Math.min(rankNames.length - 1, Math.floor(desired / 100));
@@ -386,7 +426,6 @@
         showPage('home');
     }
 
-    // Вкладка "Калькулятор" из меню
     function setCalcTab(type) {
         document.querySelectorAll('#page-calc .tab').forEach(t => t.classList.remove('active'));
         event.target.classList.add('active');
@@ -396,7 +435,6 @@
     }
     function calcCalc(type) { /* логика пересчета */ }
 
-    // Авторизация и профиль
     function switchAuth(type, el) {
         authMode = type; document.querySelectorAll('#auth-forms .tab').forEach(t => t.classList.remove('active')); el.classList.add('active');
         document.getElementById('auth-submit-btn').textContent = (type === 'login') ? 'Войти' : 'Создать аккаунт';
